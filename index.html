@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Foam Fresh 抹地水 · 用量计算器</title>
+<style>
+:root{--brand:#18A9C7;--brand-d:#117a8f;--brand-l:#e8f6f9;--nav:#213039;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--card:#ffffff;--bg:#eef2f5;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:16px;display:flex;justify-content:center;}
+.wrap{width:100%;max-width:460px;}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(15,23,42,.08);}
+.head{background:var(--brand);color:var(--nav);padding:16px 20px;display:flex;align-items:center;gap:12px;}
+.logo{width:48px;height:48px;border-radius:12px;background:transparent;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden;flex:none;}
+.logo img{width:100%;height:100%;object-fit:contain;}
+.brand{font-size:18px;font-weight:800;letter-spacing:.3px;}
+.sub{font-size:12px;opacity:.9;}
+.langs{display:flex;gap:4px;margin-left:auto;flex:none;}
+.langs button{font:inherit;font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid rgba(33,48,57,.3);background:transparent;color:var(--nav);cursor:pointer;}
+.langs button.on{background:var(--nav);color:#fff;border-color:var(--nav);font-weight:700;}
+.body{padding:20px 22px;}
+.field{margin-bottom:22px;}
+.flabel{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+.fname{font-size:14px;color:var(--muted);}
+.fval{font-size:18px;font-weight:700;color:var(--ink);}
+.fval small{font-size:13px;font-weight:600;color:var(--muted);}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:var(--line);outline:none;margin:0;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 2px 6px rgba(15,23,42,.2);cursor:pointer;}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 2px 6px rgba(15,23,42,.2);cursor:pointer;}
+.ticks{display:flex;justify-content:space-between;font-size:11.5px;color:#94a3b8;margin-top:8px;}
+.ticks b{color:var(--brand-d);font-weight:600;}
+.result{background:var(--brand-l);border-radius:14px;padding:18px;text-align:center;margin:6px 0 4px;}
+.rlabel{font-size:13px;color:var(--brand-d);font-weight:600;}
+.rdose{font-size:46px;font-weight:800;color:var(--brand-d);line-height:1.1;margin:2px 0;}
+.rdose span{font-size:20px;font-weight:700;}
+.rctx{font-size:12px;color:var(--brand-d);opacity:.85;}
+.est{font-size:11px;color:var(--brand-d);opacity:.7;}
+table{width:100%;border-collapse:collapse;margin-top:18px;}
+caption{font-size:12px;color:var(--muted);text-align:left;margin-bottom:6px;}
+th,td{padding:9px 4px;text-align:center;font-size:13px;}
+th{font-size:11.5px;color:#94a3b8;font-weight:600;border-bottom:1px solid var(--line);}
+td{border-bottom:1px solid #f1f5f9;color:#475569;}
+td.lab{text-align:left;font-size:11.5px;color:var(--ink);}
+tr.onrow td{background:var(--brand-l);}
+td.on{background:var(--brand-d);color:#fff;font-weight:700;border-radius:8px;}
+.totbox{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;}
+.totttl{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:12px;}
+.row2{display:flex;gap:12px;}
+.row2 .col{flex:1;}
+.row2 label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;}
+.row2 input{width:100%;font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;outline:none;color:var(--ink);background:#fff;}
+.row2 input:focus{border-color:var(--brand);}
+.totout{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
+.totout .a{font-size:13px;color:var(--muted);}
+.totout .b{font-size:20px;font-weight:800;color:var(--brand-d);}
+.tip{display:flex;gap:8px;font-size:12px;color:var(--muted);margin-top:18px;line-height:1.6;}
+.foot{text-align:center;font-size:11px;color:#94a3b8;padding:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="card">
+  <div class="head">
+   <div class="logo"><img id="logoImg" src="logo.png" alt="Foam Fresh" onerror="this.style.display='none';document.getElementById('logoFb').style.display='inline';"><span id="logoFb" style="display:none">💧</span></div>
+   <div><div class="brand">Foam Fresh</div><div class="sub" data-k="tagline">湿干抹地机 · 清洁液用量计算器</div></div>
+   <div class="langs">
+     <button data-lang="zh" class="on">中</button>
+     <button data-lang="en">EN</button>
+     <button data-lang="ms">BM</button>
+   </div>
+  </div>
+  <div class="body">
+   <div class="field">
+     <div class="flabel"><span class="fname" data-k="suction">机器吸力</span><span class="fval"><span id="paOut">18,000</span> <small>PA</small></span></div>
+     <input type="range" id="pa" min="8000" max="30000" step="100" value="18000">
+     <div class="ticks"><span>8,000</span><b id="paRange">16,001–20,000 PA</b><span>30,000</span></div>
+   </div>
+   <div class="field">
+     <div class="flabel"><span class="fname" data-k="water">水箱容量</span><span class="fval" id="waterOut">750ml</span></div>
+     <input type="range" id="water" min="300" max="1500" step="50" value="750">
+     <div class="ticks"><span>300ml</span><span>900ml</span><span>1.5L</span></div>
+   </div>
+   <div class="result">
+     <div class="rlabel" data-k="resultLabel">建议清洁液用量</div>
+     <div class="rdose"><span id="doseOut">4</span><span> ml</span></div>
+     <div class="rctx" id="doseCtx">每箱 750ml 清水 · 吸力 16,001–20,000 PA</div>
+     <div class="est" id="estNote"></div>
+   </div>
+   <table>
+    <caption data-k="table">完整用量对照表（单位：ml）</caption>
+    <thead><tr><th style="text-align:left" data-k="thSuction">吸力范围 (PA)</th><th>500ml</th><th>750ml</th><th>1L</th></tr></thead>
+    <tbody id="tbody"></tbody>
+   </table>
+   <div class="totbox">
+     <div class="totttl" data-k="totalTitle">总量换算</div>
+     <div class="row2">
+       <div class="col"><label data-k="tanks">要洗几箱水</label><input type="number" id="tanks" min="1" step="1" value="1" inputmode="numeric"></div>
+     </div>
+     <div class="totout"><span class="a" data-k="totalNeed">共需清洁液</span><span class="b"><span id="totMl">4</span> ml</span></div>
+   </div>
+   <div class="tip">💡 <span data-k="tip">吸力越高的机器，建议使用较低剂量即可达到最佳清洁效果。用量为参考值，可依污渍程度适量增减。</span></div>
+  </div>
+ </div>
+ <div class="foot">© Foam Fresh · <span data-k="foot">用量参考工具</span></div>
+</div>
+<script>
+(function(){
+ var BRAND='#18A9C7';
+
+ function hx(h){h=h.replace('#','');return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}
+ function mix(c,t,p){return Math.round(c+(t-c)*p);}
+ function toHex(a){return '#'+a.map(function(x){return x.toString(16).padStart(2,'0');}).join('');}
+ var rgb=hx(BRAND);
+ var dark=toHex([mix(rgb[0],0,.28),mix(rgb[1],0,.28),mix(rgb[2],0,.28)]);
+ var light=toHex([mix(rgb[0],255,.9),mix(rgb[1],255,.9),mix(rgb[2],255,.9)]);
+ var rs=document.documentElement.style;
+ rs.setProperty('--brand',BRAND);rs.setProperty('--brand-d',dark);rs.setProperty('--brand-l',light);
+
+ var I={
+  zh:{tagline:"湿干抹地机 · 清洁液用量计算器",suction:"机器吸力",water:"水箱容量",resultLabel:"建议清洁液用量",table:"完整用量对照表（单位：ml）",thSuction:"吸力范围 (PA)",totalTitle:"总量换算",tanks:"要洗几箱水",totalNeed:"共需清洁液",tip:"吸力越高的机器，建议使用较低剂量即可达到最佳清洁效果。用量为参考值，可依污渍程度适量增减。",foot:"用量参考工具",est:"估算值",perTpl:"每箱 {w} 清水 · 吸力 {r}"},
+  en:{tagline:"Wet & dry mop · cleaning solution dosage",suction:"Suction power",water:"Water tank capacity",resultLabel:"Recommended dosage",table:"Full dosage chart (ml)",thSuction:"Suction (PA)",totalTitle:"Batch total",tanks:"Number of tanks",totalNeed:"Total solution needed",tip:"Higher-suction machines need less solution for best results. Values are a guide — adjust to soil level.",foot:"dosage reference tool",est:"estimate",perTpl:"Per {w} water · suction {r}"},
+  ms:{tagline:"Mop basah-kering · sukatan cecair pencuci",suction:"Kuasa sedutan",water:"Kapasiti tangki air",resultLabel:"Sukatan disyorkan",table:"Carta sukatan penuh (ml)",thSuction:"Sedutan (PA)",totalTitle:"Jumlah keseluruhan",tanks:"Bilangan tangki",totalNeed:"Jumlah cecair diperlukan",tip:"Mesin sedutan tinggi perlukan dos lebih rendah untuk hasil terbaik. Nilai ini panduan — laras ikut kekotoran.",foot:"alat rujukan sukatan",est:"anggaran",perTpl:"Setiap {w} air · sedutan {r}"}
+ };
+ var lang='zh';
+ try{var sv=localStorage.getItem('ff-lang');if(sv&&I[sv])lang=sv;}catch(e){}
+
+ var table=[[3,5,5],[2.5,4,4.5],[2,3,3.5],[1.5,2,2.5]];
+ var rowLabels=["≤16,000","16,001–20,000","20,001–24,000","≥24,001"];
+ var bucketLabels=["≤16,000 PA","16,001–20,000 PA","20,001–24,000 PA","≥24,001 PA"];
+
+ var pa=document.getElementById('pa'),water=document.getElementById('water');
+ var paOut=document.getElementById('paOut'),paRange=document.getElementById('paRange');
+ var waterOut=document.getElementById('waterOut'),doseOut=document.getElementById('doseOut');
+ var doseCtx=document.getElementById('doseCtx'),estNote=document.getElementById('estNote');
+ var tbody=document.getElementById('tbody');
+ var tanks=document.getElementById('tanks');
+ var totMl=document.getElementById('totMl');
+
+ var rowFor=function(v){return v<=16000?0:v<=20000?1:v<=24000?2:3;};
+ var fmt=function(n){return Number.isInteger(n)?String(n):n.toFixed(1);};
+ var wlabel=function(v){return v>=1000?(v%1000===0?(v/1000)+"L":(v/1000).toFixed(1)+"L"):v+"ml";};
+
+ function doseFor(p,w){
+  var row=rowFor(p),pts=[[500,table[row][0]],[750,table[row][1]],[1000,table[row][2]]],d,s;
+  if(w<=750){s=(pts[1][1]-pts[0][1])/(pts[1][0]-pts[0][0]);d=pts[0][1]+s*(w-500);}
+  else{s=(pts[2][1]-pts[1][1])/(pts[2][0]-pts[1][0]);d=pts[1][1]+s*(w-750);}
+  return Math.max(0.5,Math.round(d*2)/2);
+ }
+
+ tbody.innerHTML=table.map(function(row,r){return '<tr data-row="'+r+'"><td class="lab">'+rowLabels[r]+'</td>'+row.map(function(v,c){return '<td data-r="'+r+'" data-c="'+c+'">'+fmt(v)+'</td>';}).join('')+'</tr>';}).join('');
+
+ function update(){
+  var t=I[lang];
+  var p=+pa.value,w=+water.value,r=rowFor(p),dose=doseFor(p,w);
+  var isAnchor=(w===500||w===750||w===1000);
+  paOut.textContent=p.toLocaleString();
+  paRange.textContent=bucketLabels[r];
+  waterOut.textContent=wlabel(w);
+  doseOut.textContent=(isAnchor?'':'≈ ')+fmt(dose);
+  doseCtx.textContent=t.perTpl.replace('{w}',wlabel(w)).replace('{r}',bucketLabels[r]);
+  estNote.textContent=isAnchor?'':'('+t.est+')';
+  var rows=tbody.querySelectorAll('tr');
+  rows.forEach(function(tr){tr.classList.toggle('onrow',+tr.dataset.row===r);});
+  tbody.querySelectorAll('td[data-r]').forEach(function(td){
+   var col=w===500?0:w===750?1:w===1000?2:-1;
+   td.classList.toggle('on',+td.dataset.r===r&&+td.dataset.c===col);
+  });
+  var n=Math.max(1,parseInt(tanks.value||'1',10));
+  var total=Math.round(dose*n*2)/2;
+  totMl.textContent=fmt(total);
+ }
+
+ function render(){
+  var t=I[lang];
+  document.querySelectorAll('[data-k]').forEach(function(el){el.textContent=t[el.getAttribute('data-k')];});
+  document.querySelectorAll('.langs button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===lang);});
+  document.documentElement.lang=(lang==='ms'?'ms':lang==='en'?'en':'zh');
+  update();
+ }
+
+ document.querySelectorAll('.langs button').forEach(function(b){
+  b.addEventListener('click',function(){lang=b.dataset.lang;try{localStorage.setItem('ff-lang',lang);}catch(e){}render();});
+ });
+ [pa,water,tanks].forEach(function(el){el.addEventListener('input',update);});
+ render();
+})();
+</script>
+</body>
+</html>

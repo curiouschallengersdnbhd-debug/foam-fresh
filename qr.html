@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foam Fresh · QR 海报生成</title>
+<style>
+:root{--brand:#18A9C7;--brand-d:#117a8f;--ink:#213039;--muted:#64748b;--line:#e2e8f0;--bg:#eef2f5;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:20px;display:flex;flex-direction:column;align-items:center;gap:18px;}
+.controls{width:100%;max-width:420px;background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(15,23,42,.08);padding:18px 20px;}
+.controls h1{font-size:16px;margin:0 0 4px;}
+.controls p{font-size:12.5px;color:var(--muted);margin:0 0 14px;}
+.controls label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;}
+.controls input{width:100%;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;outline:none;}
+.controls input:focus{border-color:var(--brand);}
+.btns{display:flex;gap:8px;margin-top:12px;}
+.btns button{flex:1;font:inherit;font-size:13px;font-weight:600;padding:10px;border-radius:9px;border:1px solid var(--brand);cursor:pointer;}
+.btns .primary{background:var(--brand);color:#fff;}
+.btns .ghost{background:#fff;color:var(--brand-d);}
+.poster{width:340px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(15,23,42,.1);}
+.poster .top{background:var(--brand);color:var(--ink);text-align:center;padding:18px 16px;}
+.poster .top img{height:64px;width:auto;display:block;margin:0 auto 8px;}
+.poster .top .b{font-size:22px;font-weight:800;letter-spacing:.4px;}
+.poster .top .s{font-size:12.5px;opacity:.92;}
+.poster .mid{padding:22px 20px 8px;text-align:center;}
+.poster .title{font-size:18px;font-weight:800;color:var(--ink);}
+.poster .title .en{font-size:13px;font-weight:600;color:var(--brand-d);display:block;margin-top:2px;}
+.poster .title .ms{font-size:13px;font-weight:600;color:var(--muted);display:block;}
+.qrwrap{display:flex;justify-content:center;padding:18px 0 6px;}
+#qrbox{padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;}
+.poster .hint{font-size:12px;color:var(--muted);padding:0 24px 6px;}
+.poster .bottom{font-size:11px;color:#94a3b8;text-align:center;padding:12px;border-top:1px solid #f1f5f9;}
+@media print{body{background:#fff;padding:0;}.controls{display:none;}.poster{box-shadow:none;border:1px solid var(--line);}}
+</style>
+</head>
+<body>
+ <div class="controls">
+  <h1>QR 海报生成 · QR poster</h1>
+  <p>把你已上线的计算器网址贴进来，即可生成可下载/打印的扫码海报，贴在包装或瓶身上。</p>
+  <label>计算器网址 / Calculator URL</label>
+  <input id="url" type="url" placeholder="https://your-site.com/foam-fresh-dosage-calculator.html" value="https://curiouschallengersdnbhd-debug.github.io/foam-fresh/">
+  <div class="btns">
+    <button class="primary" id="gen">生成 QR</button>
+    <button class="ghost" id="dl">下载 PNG</button>
+    <button class="ghost" id="pr">打印</button>
+  </div>
+ </div>
+
+ <div class="poster" id="poster">
+  <div class="top"><img src="logo.png" alt="Foam Fresh" onerror="this.style.display='none'"><div class="b">Foam Fresh</div><div class="s">湿干抹地机清洁液 · Floor cleaning solution</div></div>
+  <div class="mid">
+    <div class="title">扫码计算用量<span class="en">Scan to calculate your dosage</span><span class="ms">Imbas untuk kira sukatan</span></div>
+    <div class="qrwrap"><div id="qrbox"></div></div>
+    <div class="hint">拖动「吸力」与「水量」，立即知道要加多少 Foam Fresh。<br>Set suction &amp; water capacity — get the exact amount instantly.</div>
+  </div>
+  <div class="bottom">© Foam Fresh · 用量参考工具 / dosage reference tool</div>
+ </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+ var box=document.getElementById('qrbox'),url=document.getElementById('url');
+ function gen(){
+  box.innerHTML='';
+  var v=url.value.trim()||'https://example.com/foam-fresh';
+  new QRCode(box,{text:v,width:220,height:220,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+ }
+ document.getElementById('gen').addEventListener('click',gen);
+ url.addEventListener('keydown',function(e){if(e.key==='Enter')gen();});
+ document.getElementById('dl').addEventListener('click',function(){
+  var c=box.querySelector('canvas');
+  if(!c){alert('请先生成 QR / Please generate the QR first');return;}
+  var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='foam-fresh-qr.png';a.click();
+ });
+ document.getElementById('pr').addEventListener('click',function(){window.print();});
+ gen();
+})();
+</script>
+</body>
+</html>
